@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Холодный ядерный синтез — обработано скиллом</title>
+    <style>
+        :root {
+            --accent: #2C5E50;
+            --accent-bright: #7BC83E;
+            --black: #0F0F0F;
+            --gray: #5A5A5E;
+            --light-gray: #8A8A8E;
+            --faint: #D9D9DE;
+            --card-bg: #f8fbf3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: var(--black);
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+            line-height: 1.6;
+        }
+        h1 { font-size: 2em; color: var(--accent); border-bottom: 3px solid var(--accent-bright); padding-bottom: 10px; margin-bottom: 8px; }
+        .subtitle { color: var(--gray); margin-bottom: 28px; }
+        .section { margin-bottom: 26px; padding: 22px; border-left: 4px solid var(--accent-bright); background: var(--card-bg); border-radius: 0 12px 12px 0; }
+        h2 { color: var(--accent); margin-bottom: 12px; font-size: 20px; }
+        ul { line-height: 1.6; padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        label { display: block; margin-top: 14px; font-weight: 600; color: var(--accent); }
+        input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--accent-bright); }
+        .value { font-weight: 700; color: var(--black); }
+        button { background-color: var(--accent); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; margin-top: 14px; }
+        button:hover { background-color: #1d463a; }
+        #result { margin-top: 16px; font-weight: 700; font-size: 1.15em; color: var(--accent); }
+        .badge { display: inline-block; background: var(--accent-bright); color: var(--black); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.5px; }
+        @media (max-width: 480px) { body { padding: 16px 12px 40px; } h1 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+
+<span class="badge">Обработано скиллом · grill-me</span>
+
+<h1>Холодный ядерный синтез</h1>
+<p class="subtitle">Попытка получить энергию от слияния ядер без экстремальных температур. Тема важна для поиска чистой и доступной энергии.</p>
+
+<div class="section">
+    <h2>Суть явления</h2>
+    <ul>
+        <li>Слияние лёгких ядер (например, дейтерия) при низких температурах.</li>
+        <li>В теории — выделение энергии без миллионов градусов.</li>
+        <li>На практике надёжных подтверждений нет.</li>
+        <li>Часто путают с электрохимическими эффектами.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Интерактив: оценка «энергии выхода»</h2>
+    <p>Изменяйте параметры и смотрите, как меняется расчётная энергия. Это упрощённая модель для понимания зависимостей.</p>
+
+    <label for="conc">Концентрация дейтерия: <span class="value" id="concVal">0.5</span></label>
+    <input type="range" id="conc" min="0.1" max="1.0" step="0.05" value="0.5">
+
+    <label for="current">Ток электролиза (А): <span class="value" id="currentVal">2</span></label>
+    <input type="range" id="current" min="0.5" max="5" step="0.5" value="2">
+
+    <label for="time">Время (мин): <span class="value" id="timeVal">30</span></label>
+    <input type="range" id="time" min="1" max="60" step="1" value="30">
+
+    <button onclick="calc()">Рассчитать энергию</button>
+    <div id="result"></div>
+    <p style="font-size:12px; color:var(--light-gray);">Формула: E ≈ k × C × I × t, где k=0.02 — условный коэффициент.</p>
+</div>
+
+<div class="section">
+    <h2>Задания для учеников</h2>
+    <ol>
+        <li>Что произойдёт с энергией, если увеличить концентрацию в 2 раза при прочих равных?</li>
+        <li>Подберите такие значения, чтобы «энергия» превысила 1.2 условных единиц. Запишите комбинацию.</li>
+        <li>Объясните, почему в реальности такой простой формулы недостаточно для описания синтеза.</li>
+    </ol>
+</div>
+
+<div class="section">
+    <h2>Выводы</h2>
+    <ul>
+        <li>Холодный синтез остаётся гипотетическим способом получения энергии.</li>
+        <li>Эксперименты требуют строгой воспроизводимости и контроля параметров.</li>
+        <li>Упрощённые модели полезны для понимания, но не заменяют физику процесса.</li>
+    </ul>
+</div>
+
+<script>
+    const conc = document.getElementById('conc');
+    const current = document.getElementById('current');
+    const time = document.getElementById('time');
+
+    function updateValues() {
+        document.getElementById('concVal').textContent = parseFloat(conc.value).toFixed(2);
+        document.getElementById('currentVal').textContent = current.value;
+        document.getElementById('timeVal').textContent = time.value;
+    }
+
+    function calc() {
+        const c = parseFloat(conc.value);
+        const i = parseFloat(current.value);
+        const t = parseFloat(time.value);
+        const k = 0.02;
+        const e = k * c * i * t;
+        document.getElementById('result').textContent = `Расчётная энергия: ${e.toFixed(2)} у.е.`;
+    }
+
+    conc.addEventListener('input', updateValues);
+    current.addEventListener('input', updateValues);
+    time.addEventListener('input', updateValues);
+    updateValues();
+</script>
+</body>
+</html>

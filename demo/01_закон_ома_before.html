@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Закон Ома: интерактивный тренажер</title>
+    <style>
+        :root {
+            --accent-color: #007bff;
+            --text-color: #212529;
+            --bg-color: #ffffff;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        h1 { 
+            font-size: 2em; 
+            color: var(--accent-color); 
+            text-align: center; 
+            margin-bottom: 10px;
+        }
+        .subtitle { 
+            text-align: center; 
+            font-style: italic; 
+            margin-bottom: 30px; 
+            color: #555;
+        }
+        section { 
+            margin-bottom: 30px; 
+            padding: 20px; 
+            border-left: 4px solid var(--accent-color); 
+            background-color: #f8f9fa;
+        }
+        ul { 
+            padding-left: 20px; 
+        }
+        label { 
+            display: block; 
+            margin-top: 15px; 
+            font-weight: bold; 
+        }
+        input[type="range"] {
+            width: 100%;
+            margin-top: 5px;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            font-size: 1.1em;
+        }
+        .formula {
+            font-family: "Courier New", monospace;
+            background-color: #dee2e6;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .controls { 
+            display: flex; 
+            gap: 10px; 
+            align-items: center; 
+            margin-top: 10px;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: #0056b3; }
+        max-width: 600px {
+            body { margin: 20px; }
+            h1 { font-size: 1.6em; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Закон Ома для участка цепи</h1>
+<p class="subtitle">Почему важно знать напряжение, ток и сопротивление?</p>
+
+<section id="explanation">
+    <h3>Суть закона в трех пунктах:</h3>
+    <ul>
+        <li><strong>Ток (I)</strong> — это поток электричества. Чем он больше, тем сильнее «давление» на провода.</li>
+        <li><strong>Напряжение (U)</strong> — это сила, которая толкает ток. Как высота горы для ручья.</li>
+        <li><strong>Сопротивление (R)</strong> — это препятствие. Узкая труба мешает воде течь так же, как тонкий провод — току.</li>
+    </ul>
+</section>
+
+<section id="interactive">
+    <h3>Интерактивная схема</h3>
+    <p>Меняйте значения напряжения (Вольты) и сопротивления (Омы), чтобы увидеть, как меняется сила тока (Амперы).</p>
+    
+    <label for="voltageSlider">Напряжение (U): <span id="voltageVal">12</span> В</label>
+    <input type="range" id="voltageSlider" min="1" max="24" value="12">
+
+    <label for="resistanceSlider">Сопротивление (R): <span id="resistanceVal">6</span> Ом</label>
+    <input type="range" id="resistanceSlider" min="1" max="20" value="6">
+
+    <div class="formula">
+        I = U / R → Ток = <span id="currentResult">2</span> А
+    </div>
+
+    <div class="controls">
+        <button onclick="showHint()">Подсказка</button>
+        <span id="hintText"></span>
+    </div>
+</section>
+
+<section id="tasks">
+    <h3>Задания для учеников</h3>
+    <ol>
+        <li>Установите напряжение 24 В, а сопротивление оставьте 6 Ом. Почему ток вырос ровно в два раза? (Ответ: потому что зависимость прямо пропорциональная).</li>
+        <li>Верните напряжение на 12 В. Увеличьте сопротивление

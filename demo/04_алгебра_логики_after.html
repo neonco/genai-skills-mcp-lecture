@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгебра логики — обработано скиллом</title>
+    <style>
+        :root {
+            --accent: #2C5E50;
+            --accent-bright: #7BC83E;
+            --black: #0F0F0F;
+            --gray: #5A5A5E;
+            --light-gray: #8A8A8E;
+            --faint: #D9D9DE;
+            --card-bg: #f8fbf3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: #fff;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+        h1 {
+            color: var(--accent);
+            font-size: 2em;
+            border-bottom: 3px solid var(--accent-bright);
+            padding-bottom: 10px;
+            margin-bottom: 8px;
+        }
+        .intro { font-size: 1.1em; color: var(--gray); margin-bottom: 28px; }
+        section { margin-bottom: 26px; padding: 22px; border-left: 4px solid var(--accent-bright); background: var(--card-bg); border-radius: 0 12px 12px 0; }
+        h2 { color: var(--accent); font-size: 20px; margin-bottom: 12px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        .interactive-box {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 20px;
+            border: 1px solid var(--faint);
+            border-radius: 10px;
+            background-color: #fff;
+        }
+        .controls { display: flex; flex-direction: column; gap: 14px; min-width: 250px; }
+        .controls label { font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+        select, input { padding: 9px; border: 1px solid var(--faint); border-radius: 8px; font-size: 15px; }
+        button { background-color: var(--accent); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px; }
+        button:hover { background-color: #1d463a; }
+        .truth-table { border-collapse: collapse; margin-top: 16px; background: #fff; }
+        .truth-table th, .truth-table td { border: 1px solid var(--faint); padding: 8px 14px; text-align: center; }
+        .truth-table th { background: var(--card-bg); color: var(--accent); font-weight: 700; }
+        .truth-table td:last-child { font-weight: 700; color: var(--accent); }
+        .badge { display: inline-block; background: var(--accent-bright); color: var(--black); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.5px; }
+        @media (max-width: 600px) { body { padding: 16px 12px 40px; } h1 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+
+<span class="badge">Обработано скиллом · skill-creator</span>
+
+<h1>Алгебра логики</h1>
+<p class="intro">Изучаем логические операции и таблицы истинности — основу вычислительной техники и программирования.</p>
+
+<section>
+    <h2>Что такое логические операции</h2>
+    <ul>
+        <li><strong>НЕ (¬)</strong> — отрицание: истина становится ложью и наоборот.</li>
+        <li><strong>И (∧)</strong> — конъюнкция: истина только когда оба операнда истинны.</li>
+        <li><strong>ИЛИ (∨)</strong> — дизъюнкция: истина, когда хотя бы один операнд истинен.</li>
+        <li>Каждая операция задаётся <strong>таблицей истинности</strong> — все комбинации входов и результат.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Интерактив: таблица истинности</h2>
+    <div class="interactive-box">
+        <div class="controls">
+            <label>Логическая операция:
+                <select id="op">
+                    <option value="and">И (∧)</option>
+                    <option value="or">ИЛИ (∨)</option>
+                    <option value="xor">Искл. ИЛИ (⊕)</option>
+                    <option value="impl">Импликация (→)</option>
+                </select>
+            </label>
+            <button onclick="build()">Построить таблицу</button>
+        </div>
+        <div id="tableBox" style="flex:1; min-width:260px;"></div>
+    </div>
+</section>
+
+<script>
+    function apply(a, b, op) {
+        if (op === 'and') return a && b;
+        if (op === 'or') return a || b;
+        if (op === 'xor') return a !== b;
+        if (op === 'impl') return !a || b;
+    }
+
+    function build() {
+        const op = document.getElementById('op').value;
+        const labels = { and: 'A ∧ B', or: 'A ∨ B', xor: 'A ⊕ B', impl: 'A → B' };
+        const combos = [[false, false], [false, true], [true, false], [true, true]];
+
+        let html = '<table class="truth-table"><tr><th>A</th><th>B</th><th>' + labels[op] + '</th></tr>';
+        for (const [a, b] of combos) {
+            const r = apply(a, b, op);
+            html += '<tr><td>' + (a ? 1 : 0) + '</td><td>' + (b ? 1 : 0) + '</td><td>' + (r ? 1 : 0) + '</td></tr>';
+        }
+        html += '</table>';
+        document.getElementById('tableBox').innerHTML = html;
+    }
+
+    build();
+</script>
+</body>
+</html>

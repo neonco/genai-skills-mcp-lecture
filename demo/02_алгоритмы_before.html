@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Алгоритмы. Виды алгоритмов</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 28px; margin-bottom: 10px; color: #2c3e50; }
+    .subtitle { font-size: 16px; color: #555; margin-bottom: 30px; }
+    section { margin-bottom: 30px; }
+    ul { line-height: 1.6; }
+    .accent { color: #e74c3c; }
+    .controls { display: flex; flex-direction: column; gap: 15px; max-width: 400px; }
+    label { font-weight: bold; }
+    select { padding: 8px; width: 100%; box-sizing: border-box; }
+    input[type="number"] { padding: 8px; width: 100%; box-sizing: border-box; }
+    .result { margin-top: 15px; padding: 15px; background: #f9f9f9; border-left: 5px solid #e74c3c; }
+    .step-log { margin-top: 10px; font-family: monospace; font-size: 14px; white-space: pre-wrap; color: #444; }
+    .tasks { background: #fafafa; padding: 15px; border-radius: 5px; }
+    .task-item { margin-bottom: 12px; }
+    footer { margin-top: 30px; font-size: 14px; color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Алгоритмы. Виды алгоритмов</h1>
+  <p class="subtitle">Алгоритмы — основа программирования и рационального мышления. Они помогают решать задачи чётко, предсказуемо и эффективно.</p>
+
+  <section>
+    <h2>Суть темы</h2>
+    <ul>
+      <li>Алгоритм — это последовательность шагов для решения задачи.</li>
+      <li>Линейный: шаги идут строго друг за другом.</li>
+      <li>Разветвляющийся: выбор пути по условию (если… то…).</li>
+      <li>Циклический: повторение шагов, пока выполняется условие.</li>
+      <li>Разные виды подходят для разных задач.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Интерактив: виды алгоритмов на примере «Обработки числа»</h2>
+    <div class="controls">
+      <label>Выберите тип алгоритма:</label>
+      <select id="algoType">
+        <option value="linear">Линейный</option>
+        <option value="branch">Разветвляющийся</option>
+        <option value="loop">Циклический</option>
+      </select>
+      
+      <label>Введите число X (целое, от -10 до 10):</label>
+      <input type="number" id="inputX" min="-10" max="10" value="3">
+    </div>
+    
+    <div class="result">
+      <p><strong>Результат обработки:</strong> <span id="outputResult">—</span></p>
+      <p style="font-size:14px; color:#666;">Подсказка: посмотрите пошаговую запись ниже — она показывает, как именно работает выбранный алгоритм.</p>
+      <div class="step-log" id="stepLog"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Задания для учеников</h2>
+    <div class="tasks">
+      <div class="task-item">Что произойдёт с результатом в циклическом алгоритме, если ввести отрицательное число? Проверьте и объясните, почему так вышло.</div>
+      <div class="task-item">Подберите такое значение X, чтобы в разветвляющемся алгоритме сработал «ветвь иначе». Опишите условие, которое не выполнилось.</div>
+      <div class="task-item">Сравните количество шагов в линейном и циклическом алгоритмах при X=5. Почему их количество отличается?</div>
+    </div>
+  </section>

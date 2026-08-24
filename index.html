@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы генеративного ИИ для педагога — лекция</title>
+    <!--
+    ================================================================
+    ЛЕКЦИЯ-ОДНОСТРАНИЧНИК (2 часа)
+    «Основы генеративного искусственного интеллекта для педагога»
+    Стиль — по шаблону Техноматика / Честный знак (белый, зелёный).
+    Вся лекция — один файл: открывайте в браузере и листайте.
+    ================================================================
+    -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --green: #7BC83E;
+            --dark-green: #2C5E50;
+            --black: #0F0F0F;
+            --gray: #5A5A5E;
+            --light-gray: #8A8A8E;
+            --faint: #D9D9DE;
+            --paper: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            background: var(--paper);
+            color: var(--black);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* ================= ШАПКА (как контент-слайд ТМ) ================= */
+        .topbar {
+            background: var(--black);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 10px 28px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .brand .logo-mark {
+            width: 22px;
+            height: 26px;
+            background: var(--green);
+            clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%, 45% 50%);
+        }
+
+        .triangles {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .triangles i {
+            width: 0;
+            height: 0;
+            border-top: 13px solid transparent;
+            border-bottom: 13px solid transparent;
+            border-left: 22px solid var(--green);
+            flex-shrink: 0;
+        }
+
+        .triangles i:nth-child(even) {
+            border-left-color: #fff;
+        }
+
+        .topbar .partners {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            font-size: 13px;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .topbar .partners b {
+            font-weight: 700;
+        }
+
+        .topbar .partners .cz {
+            background: #F5E900;
+            color: var(--black);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* ================= НАВИГАЦИЯ ПО ЛЕКЦИИ ================= */
+        nav.subnav {
+            position: sticky;
+            top: 47px;
+            z-index: 99;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--faint);
+            display: flex;
+            gap: 4px;
+            padding: 0 28px;
+            overflow-x: auto;
+        }
+
+        nav.subnav a {
+            padding: 12px 14px;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 14px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav.subnav a:hover {
+            color: var(--black);
+            border-bottom-color: var(--green);
+        }
+
+        /* ================= КАРКАС ================= */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section {
+            padding: 64px 0 8px 0;
+        }
+
+        .kicker {
+            color: var(--dark-green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.08;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin: 34px 0 10px 0;
+        }
+
+        .lead {
+            color: var(--gray);
+            font-size: 19px;
+            max-width: 760px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            max-width: 820px;
+        }
+
+        p.dim, li.dim {
+            color: var(--gray);
+        }
+
+        ul, ol {
+            margin: 0 0 14px 22px;
+            max-width: 800px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        b.g {
+            color: var(--dark-green);
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #f4f4f6;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        pre {
+            background: var(--black);
+            color: #e8e8e8;
+            padding: 18px 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 12px 0 18px 0;
+            max-width: 860px;
+        }
+
+        pre .c {
+            color: #7a7a80;
+        }
+
+        pre .g {
+            color: var(--green);
+        }
+
+        /* Тайминг-бейдж ведущего */
+        .time-badge {
+            display: inline-block;
+            background: var(--black);
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            padding: 90px 0 60px 0;
+            border-bottom: 1px solid var(--faint);
+        }
+
+        .hero .meta {
+            margin-top: 26px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        .hero .meta b {
+            display: block;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        /* ================= КАРТА ЛЕКЦИИ ================= */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 26px;
+        }
+
+        .map-card {
+            border-top: 4px solid var(--green);
+            padding: 18px 0 0 0;
+        }
+
+        .map-card .t {
+            color: var(--light-gray);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .map-card h4 {
+            font-size: 19px;
+            margin: 6px 0;
+        }
+
+        .map-card p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* ================= ШАГИ ================= */
+        .steps {
+            display: grid;
+            gap: 0;
+            margin: 22px 0;
+            max-width: 860px;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 18px;
+            padding: 16px 0;
+            border-top: 1px solid var(--faint);
+        }
+
+        .step .num {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1.1;
+        }
+
+        .step h5 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        /* Поток «01 → 02 → 03» */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            align-items: stretch;
+            margin: 24px 0;
+            max-width: 1000px;
+        }
+
+        .flow .f-item {
+            flex: 1;
+            min-width: 140px;
+            border-top: 3px solid var(--green);
+            padding: 14px 14px 14px 0;
+        }
+
+        .flow .f-item .n {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .flow .f-item h5 {
+            font-size: 16px;
+            margin: 4px 0;
+        }
+
+        .flow .f-item p {
+            color: var(--gray);
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+        .flow .f-arrow {
+            align-self: center;
+            font-size: 22px;
+            color: var(--green);
+            padding: 0 6px;
+        }
+
+        /* ================= ЗАМЕТКИ / ПРЕДУПРЕЖДЕНИЯ ================= */
+        .note {
+            border-left: 4px solid var(--green);
+            background: #f8fbf3;
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin: 14px 0;
+            max-width: 860px;
+            font-size: 15.5px;
+        }
+
+        .note.warn {
+            border-left-color: #FFC107;
+            background: #fffaf0;
+        }
+
+        .note b {
+            color: var(--dark-green);
+        }
+
+        /* ================= ТАБЛИЦА ================= */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 860px;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--faint);
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--dark-green);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ================= ВСТРОЕННЫЕ ДЕМО (до/после) ================= */
+        .demo-frame {
+            border: 1px solid var(--faint);
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 18px 0 8px 0;
+        }
+
+        .demo-frame iframe {
+            width: 100%;
+            height: 480px;
+            border: none;
+            display: block;
+        }
+
+        .demo-caption {
+            color: var(--light-gray);
+            font-size: 14px;
+            margin-bottom: 26px;
+        }
+
+        /* Сравнение «до vs после» */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 18px 0 8px 0;
+        }
+
+        .vs-grid .demo-frame iframe {
+            height: 420px;
+        }
+
+        .vs-tag {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .vs-tag.bad {
+            color: #c0392b;
+        }
+
+        .vs-tag.good {
+            color: var(--dark-green);
+        }
+
+        .skill-chip {
+            display: inline-block;
+            background: #f4f4f6;
+            color: var(--dark-green);
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin: 2px 4px 2px 0;
+        }
+
+        .skill-chip a {
+            color: var(--dark-green);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--dark-green);
+        }
+
+        .skill-chip a:hover {
+            border-bottom-style: solid;
+        }
+
+        code a {
+            color: var(--dark-green);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--dark-green);
+        }
+
+        code a:hover {
+            border-bottom-style: solid;
+        }
+
+        @media (max-width: 900px) {
+            .vs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .demo-caption a {
+            color: var(--dark-green);
+        }
+
+        /* ================= ЧЕК-ЛИСТ ================= */
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+            max-width: 760px;
+        }
+
+        .checklist li {
+            padding: 10px 0 10px 44px;
+            position: relative;
+            border-bottom: 1px solid var(--faint);
+            font-size: 16.5px;
+        }
+
+        .checklist li::before {
+            content: counter(item);
+            counter-increment: item;
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: var(--dark-green);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .checklist {
+            counter-reset: item;
+        }
+
+        /* ================= ФИНАЛ ================= */
+        .final {
+            margin-top: 70px;
+            padding: 50px 0 40px 0;
+            border-top: 1px solid var(--faint);
+        }
+
+        .file-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .file-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--faint);
+            display: flex;
+            gap: 14px;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .file-list a {
+            color: var(--black);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--green);
+            font-family: 'Consolas', monospace;
+            font-size: 15px;
+        }
+
+        .file-list a:hover {
+            color: var(--dark-green);
+        }
+
+        .file-list span {
+            color: var(--gray);
+            font-size: 14.5px;
+        }
+
+        footer {
+            background: var(--black);
+            color: #fff;
+            margin-top: 60px;
+            padding: 34px 28px;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        footer .thanks {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        footer .who {
+            color: #bdbdc2;
+            font-size: 14px;
+        }
+
+        @media (max-width: 760px) {
+            h1 { font-size: 34px; }
+            h2 { font-size: 26px; }
+            .triangles { display: none; }
+            .step { grid-template-columns: 54px 1fr; }
+            .step .num { font-size: 24px; }
+            .demo-frame iframe { height: 380px; }
+            section { padding: 44px 0 8px 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= ШАПКА ================= -->
+    <div class="topbar">
+        <div class="brand"><span class="logo-mark"></span>техноматика</div>
+        <div class="triangles">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="partners">
+            <span class="cz">ЧЕСТНЫЙ ЗНАК</span>
+            <b>ШБЗ</b>
+        </div>
+    </div>
+
+    <nav class="subnav">
+        <a href="#map">Карта лекции</a>
+        <a href="#genai">Генеративный ИИ</a>
+        <a href="#agents">Агенты</a>
+        <a href="#skills">Скиллы</a>
+        <a href="#mcp">MCP</a>
+        <a href="#practice">Практика</a>
+        <a href="#materials">Материалы</a>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <div class="container">
+        <div class="hero">
+            <div class="kicker">Онлайн-лекция для педагогов · Мичуринск · 2026</div>
+            <h1>Основы генеративного ИИ<br>для педагога</h1>
+            <p class="lead">За два часа разберёмся, что такое генеративный ИИ и как превратить
+                чат-бот в настоящего помощника — агента, который работает с вашими файлами,
+                умеет пользоваться «скиллами» и запоминает контекст. Лекция — памятка к живой
+                демонстрации: всё, что показываем, можно повторить самому.</p>
+            <div class="meta">
+                <div><b>2 часа</b>с перерывом на практику</div>
+                <div><b>Обозненко Арсений Михайлович</b>лектор</div>
+                <div><b>Один HTML-файл</b>вся лекция — одностраничник</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ================= КАРТА ЛЕКЦИИ ================= -->
+        <section id="map">
+            <div class="kicker">Карта лекции</div>
+            <h2>Что будет в эти два часа</h2>
+            <div class="map-grid">
+                <div class="map-card">
+                    <div class="t">0:00 – 0:20</div>
+                    <h4>Генеративный ИИ и агенты</h4>
+                    <p>Что такое генеративный ИИ мельком и чем агент отличается от чат-бота:
+                        агент работает с файлами, выполняет команды, доводит дело до результата.</p>
+                </div>
+                <div class="map-card">
+                    <div class="t">0:20 – 1:20</div>
+                    <h4>Скиллы и MCP — главное</h4>
+                    <p>Что такое скилл и как он превращает агента в помощника под вашу задачу.
+                        Живой разбор: берём реальные работы учителей и улучшаем их скиллами.
+                        Плюс MCP — расширение возможностей агента.</p>
+                </div>
+                <div class="map-card">
+                    <div class="t">1:20 – 2:00</div>
+                    <h4>Память, git и практика</h4>
+                    <p>Как агент запоминает контекст проекта, зачем версионировать и публиковать,
+                        и практика: каждый собирает своего агента под свою задачу.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ГЕНЕРАТИВНЫЙ ИИ ================= -->
+        <section id="genai">
+            <div class="time-badge">0:00 – 0:10</div>
+            <div class="kicker">Введение</div>
+            <h2>Генеративный ИИ — мельком</h2>
+            <p class="lead">Генеративный ИИ создаёт новое: текст, картинки, код, таблицы — по вашему
+                запросу (промпту). Для учителя это уже не фантастика, а рабочий инструмент.
+                Не углубляясь в математику, зафиксируем три идеи.</p>
+
+            <div class="flow">
+                <div class="f-item">
+                    <div class="n">01</div>
+                    <h5>Модель</h5>
+                    <p>нейросеть, обученная на огромном объёме данных</p>
+                </div>
+                <div class="f-arrow">→</div>
+                <div class="f-item">
+                    <div class="n">02</div>
+                    <h5>Промпт</h5>
+                    <p>ваш запрос — чем точнее, тем лучше результат</p>
+                </div>
+                <div class="f-arrow">→</div>
+                <div class="f-item">
+                    <div class="n">03</div>
+                    <h5>Контент</h5>
+                    <p>текст, картинка, презентация, код, таблица</p>
+                </div>
+            </div>
+
+            <h3>Что умеет генеративный ИИ уже сегодня</h3>
+            <ul>
+                <li><b class="g">Собирать учебные материалы</b> — план урока, КТП, презентация, тест по промпту.</li>
+                <li><b class="g">Объяснять сложное</b> — адаптировать объяснение под класс, придумывать примеры.</li>
+                <li><b class="g">Писать код</b> — от простых скриптов до целых интерактивных страниц.</li>
+                <li><b class="g">Генерировать изображения</b> — для наглядности, оформления, рабочих листов.</li>
+            </ul>
+
+            <div class="note">
+                <b>Ограничение по умолчанию:</b> обычный чат-бот «разговаривает» с вами в окне диалога.
+                Он не видит ваши файлы, не умеет сам ничего сделать на компьютере и забывает контекст
+                между сессиями. Именно это меняет <b>агент</b>.
+            </div>
+        </section>
+
+        <!-- ================= АГЕНТЫ ================= -->
+        <section id="agents">
+            <div class="time-badge">0:10 – 0:20</div>
+            <div class="kicker">От чат-бота к помощнику</div>
+            <h2>Агент: ИИ, который действует</h2>
+            <p class="lead">Агент — это генеративный ИИ, у которого появились «руки»: он открывает
+                и правит файлы, запускает команды, работает итеративно и запоминает контекст проекта.
+                Это меняет роль учителя: вместо «просить текст» — «поставить задачу и проверить результат».</p>
+
+            <h3>Чат-бот vs агент</h3>
+            <table>
+                <tr><th></th><th>Чат-бот</th><th>Агент</th></tr>
+                <tr><td><b>Где работает</b></td><td>только в окне диалога</td><td>в вашей файловой системе и терминале</td></tr>
+                <tr><td><b>Файлы</b></td><td>не видит ваши файлы</td><td>открывает, читает, правит, создаёт</td></tr>
+                <tr><td><b>Команды</b></td><td>не выполняет</td><td>запускает команды, скрипты, сборку</td></tr>
+                <tr><td><b>Контекст</b></td><td>забывает между сессиями</td><td>помнит через персистентную память</td></tr>
+                <tr><td><b>Результат</b></td><td>текст в чате</td><td>готовый файл, документ, опубликованный сайт</td></tr>
+            </table>
+
+            <h3>Демонстрация: агент на рабочем столе</h3>
+            <p class="dim">Смотрим живьём на <b><a href="https://opencode.ai" target="_blank" style="color:var(--dark-green);">opencode desktop</a></b>: даём агенту реальную задачу —
+                он видит проект, пользуется скиллами, правит документ, запускает проверку.
+                На экране видно, как агент «думает» по шагам и что он делает с файлами.</p>
+
+            <div class="note">
+                <b>Главный сдвиг для учителя:</b> вы больше не пишете промпты «в пустоту».
+                Вы работаете с <b>инструментом</b>, который доводит дело до результата в ваших файлах,
+                и который можно настроить под себя — скиллами и MCP.
+            </div>
+        </section>
+
+        <!-- ================= СКИЛЛЫ ================= -->
+        <section id="skills">
+            <div class="time-badge">0:20 – 1:05 · Часть 2</div>
+            <div class="kicker">Главный блок лекции</div>
+            <h2>Скиллы: как научить агента вашему делу</h2>
+            <p class="lead">Скилл — это переиспользуемая «памятка-инструкция», которую агент загружает
+                под нужную задачу. Вместо того чтобы каждый раз объяснять с нуля, вы один раз описываете
+                процесс — и агент повторяет его стабильно и предсказуемо.</p>
+
+            <h3>Что такое скилл</h3>
+            <ul>
+                <li>Это файл с инструкцией: <b>когда применять</b>, <b>как действовать</b>, <b>какие команды использовать</b>.</li>
+                <li>Агент сам «подхватывает» нужный скилл по описанию задачи.</li>
+                <li>Скилл можно создать под себя — под свою методику, свой предмет, свой документ.</li>
+                <li>Примеры из набора: <span class="skill-chip"><a href="https://officecli.ai" target="_blank">officecli</a></span><span class="skill-chip"><a href="https://www.aihero.dev/skills-grill-me" target="_blank">grill-me</a></span><span class="skill-chip"><a href="https://www.aihero.dev/skills-research" target="_blank">research</a></span><span class="skill-chip"><a href="https://www.aihero.dev/skills-code-review" target="_blank">code-review</a></span><span class="skill-chip"><a href="https://skills.sh/anthropics/skills/skill-creator" target="_blank">skill-creator</a></span></li>
+            </ul>
+
+            <div class="note">
+                <b>Ключевая демонстрация лекции:</b> берём реальные работы учителей, которые они собрали
+                с помощью ИИ (до), и прогоняем их через скиллы (после). Разница видна сразу —
+                и это то, чему учителю стоит научиться, чтобы получать не «сырой» результат, а готовый.
+            </div>
+
+            <h3>Демо 1 · Закон Ома — починили скиллом <code>code-review</code> <span class="skill-chip"><a href="https://www.aihero.dev/skills-code-review" target="_blank">о скилле</a></span></h3>
+            <p class="dim">В исходной работе был сломанный CSS (битый медиа-запрос), из-за чего на мобильном
+                страница разваливалась. Скилл нашёл ошибку, починил, привёл к единому стилю и добавил
+                пошаговый лог вычислений.</p>
+            <div class="vs-grid">
+                <div>
+                    <div class="vs-tag bad">✗ До · работа из зала</div>
+                    <div class="demo-frame"><iframe src="./demo/01_закон_ома_before.html" title="Закон Ома до"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/01_закон_ома_before.html" target="_blank">открыть «до»</a></p>
+                </div>
+                <div>
+                    <div class="vs-tag good">✓ После · code-review</div>
+                    <div class="demo-frame"><iframe src="./demo/01_закон_ома_after.html" title="Закон Ома после"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/01_закон_ома_after.html" target="_blank">открыть «после»</a></p>
+                </div>
+            </div>
+
+            <h3>Демо 2 · Виды алгоритмов — структурировали скиллом <code>domain-modeling</code> <span class="skill-chip"><a href="https://www.aihero.dev/skills-domain-modeling" target="_blank">о скилле</a></span></h3>
+            <p class="dim">Работа была рабочая, но без единого стиля и без пошаговой визуализации.
+                Скилл привёл к единой вёрстке и добавил явный пошаговый лог — ученик видит,
+                как алгоритм «думает» на каждом шаге.</p>
+            <div class="vs-grid">
+                <div>
+                    <div class="vs-tag bad">✗ До</div>
+                    <div class="demo-frame"><iframe src="./demo/02_алгоритмы_before.html" title="Алгоритмы до"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/02_алгоритмы_before.html" target="_blank">открыть «до»</a></p>
+                </div>
+                <div>
+                    <div class="vs-tag good">✓ После · domain-modeling</div>
+                    <div class="demo-frame"><iframe src="./demo/02_алгоритмы_after.html" title="Алгоритмы после"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/02_алгоритмы_after.html" target="_blank">открыть «после»</a></p>
+                </div>
+            </div>
+
+            <h3>Демо 3 · Холодный ядерный синтез — уточнили цель скиллом <code>grill-me</code> <span class="skill-chip"><a href="https://www.aihero.dev/skills-grill-me" target="_blank">о скилле</a></span></h3>
+            <p class="dim">До работы агент «угадывал», что хочет автор. Скилл <code>grill-me</code> —
+                это серия вопросов, которые уточняют замысел до начала работы. После — интерфейс стал
+                понятнее: значения параметров видны, есть подсказки, единый стиль.</p>
+            <div class="vs-grid">
+                <div>
+                    <div class="vs-tag bad">✗ До</div>
+                    <div class="demo-frame"><iframe src="./demo/03_синтез_before.html" title="Синтез до"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/03_синтез_before.html" target="_blank">открыть «до»</a></p>
+                </div>
+                <div>
+                    <div class="vs-tag good">✓ После · grill-me</div>
+                    <div class="demo-frame"><iframe src="./demo/03_синтез_after.html" title="Синтез после"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/03_синтез_after.html" target="_blank">открыть «после»</a></p>
+                </div>
+            </div>
+
+            <h3>Демо 4 · Алгебра логики — доделали скиллом <code>skill-creator</code> <span class="skill-chip"><a href="https://skills.sh/anthropics/skills/skill-creator" target="_blank">о скилле</a></span></h3>
+            <p class="dim">Исходная работа обрывалась на середине (ИИ упёрся в лимит, файл недописан).
+                Вместо того чтобы начинать заново, собрали скилл под задачу «таблица истинности» —
+                и агент по нему доделал интерактив до конца.</p>
+            <div class="vs-grid">
+                <div>
+                    <div class="vs-tag bad">✗ До · недописанный файл</div>
+                    <div class="demo-frame"><iframe src="./demo/04_алгебра_логики_before.html" title="Алгебра логики до"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/04_алгебра_логики_before.html" target="_blank">открыть «до»</a></p>
+                </div>
+                <div>
+                    <div class="vs-tag good">✓ После · skill-creator</div>
+                    <div class="demo-frame"><iframe src="./demo/04_алгебра_логики_after.html" title="Алгебра логики после"></iframe></div>
+                    <p class="demo-caption"><a href="./demo/04_алгебра_логики_after.html" target="_blank">открыть «после»</a></p>
+                </div>
+            </div>
+
+            <h3>Какие скиллы полезны обычному учителю</h3>
+            <p class="dim">Не нужно знать программирование. Скиллы решают конкретные задачи педагога:</p>
+            <table>
+                <tr><th>Задача учителя</th><th>Скилл</th><th>Что делает</th></tr>
+                <tr><td>Править документы (КТП, планы, справки)</td><td><code><a href="https://officecli.ai" target="_blank">officecli</a></code></td><td>агент открывает и правит Word/Excel/PowerPoint</td></tr>
+                <tr><td>Уточнить замысел перед созданием материала</td><td><code><a href="https://www.aihero.dev/skills-grill-me" target="_blank">grill-me</a></code></td><td>серия вопросов, чтобы понять, что вы хотите</td></tr>
+                <tr><td>Собрать материал по первоисточникам</td><td><code><a href="https://www.aihero.dev/skills-research" target="_blank">research</a></code></td><td>фоновый поиск и сбор фактов в файл</td></tr>
+                <tr><td>Создать свой скилл под свою задачу</td><td><code><a href="https://skills.sh/anthropics/skills/skill-creator" target="_blank">skill-creator</a></code></td><td>обучение агента вашей методике</td></tr>
+                <tr><td>Проверить работу на ошибки</td><td><code><a href="https://www.aihero.dev/skills-code-review" target="_blank">code-review</a></code></td><td>независимая проверка изменений</td></tr>
+                <tr><td>Передать работу между сессиями</td><td><code><a href="https://www.aihero.dev/skills-handoff" target="_blank">handoff</a></code></td><td>памятка следующему «я» или коллеге</td></tr>
+                <tr><td>Пошаговый помощник для рутины</td><td><code><a href="https://www.aihero.dev/skills-wizard" target="_blank">wizard</a></code></td><td>интерактивные сценарии «сделай за меня»</td></tr>
+                <tr><td>Научиться новому на практике</td><td><code><a href="https://www.aihero.dev/skills-teach" target="_blank">teach</a></code></td><td>агент объясняет и показывает в вашем проекте</td></tr>
+            </table>
+
+            <div class="note">
+                <b>Проектные скиллы как пример:</b> у агента можно собрать скиллы под реальные задачи
+                образовательной организации — например, <code>edu-program</code> (рабочие программы ДО),
+                <code>docx-tables</code> (таблицы в документах), <code>edu-validation</code> (проверка качества).
+                Скилл — это просто описание процесса, который вы хотите делегировать.
+            </div>
+
+            <h3>Как создать свой скилл</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">01</div>
+                    <div>
+                        <h5>Опишите задачу</h5>
+                        <p>Что агент должен делать, в каких случаях, какой результат нужен.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">02</div>
+                    <div>
+                        <h5>Соберите скилл <code><a href="https://skills.sh/anthropics/skills/skill-creator" target="_blank">skill-creator</a></code></h5>
+                        <p>Агент поможет оформить инструкцию и правильно её описать, чтобы скилл «подхватывался» сам.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">03</div>
+                    <div>
+                        <h5>Проверьте и дорабатывайте</h5>
+                        <p>Прогоните на реальной задаче, поправьте инструкцию — итерациями, как мы показывали выше.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MCP ================= -->
+        <section id="mcp">
+            <div class="time-badge">1:05 – 1:20</div>
+            <div class="kicker">Расширение возможностей</div>
+            <h2>MCP: подключаем агенту новые «руки» <span class="skill-chip"><a href="https://modelcontextprotocol.io" target="_blank">modelcontextprotocol.io</a></span></h2>
+            <p class="lead">Скиллы учат агента <b>процессу</b>. MCP (Model Context Protocol) даёт агенту
+                <b>доступ к внешним инструментам и данным</b> — файлам, базам, сервисам, интернету.
+                Если скилл — это «как делать», то MCP — «с чем можно работать».</p>
+
+            <h3>Что даёт MCP</h3>
+            <ul>
+                <li><b class="g">Доступ к документам и таблицам</b> — агент читает и правит Office-файлы через офисные инструменты.</li>
+                <li><b class="g">Работа с проектом и git</b> — видит историю изменений, коммиты, ветки.</li>
+                <li><b class="g">Внешние сервисы</b> — поиск, базы знаний, образовательные платформы.</li>
+                <li><b class="g">Персистентная память</b> — агент помнит решения между сессиями.</li>
+            </ul>
+
+            <div class="note">
+                <b>Аналогия для учителя:</b> скилл — это «памятка, как вести урок», а MCP — «кабинет
+                с доступом к нужным материалам и инструментам». Вместе они превращают агента
+                в полноценного ассистента учителя.
+            </div>
+        </section>
+
+        <!-- ================= ПАМЯТЬ ================= -->
+        <section id="memory">
+            <div class="time-badge">1:20 – 1:30</div>
+            <div class="kicker">Контекст между сессиями</div>
+            <h2>Персистентная память агента</h2>
+            <p class="lead">Обычный чат-бот забывает всё между разговорами. Агент с персистентной памятью
+                запоминает факты о вашем проекте, ваши предпочтения и принятые решения — и использует
+                их в следующий раз.</p>
+
+            <h3>Что можно «запомнить»</h3>
+            <ul>
+                <li><b class="g">Факты о проекте</b> — структура папок, договорённости, термины.</li>
+                <li><b class="g">Предпочтения</b> — стиль документов, формат таблиц, названия.</li>
+                <li><b class="g">Решения</b> — почему выбрали тот или иной вариант.</li>
+            </ul>
+
+            <div class="note">
+                <b>Почему это важно учителю:</b> вы работаете над программой или курсом месяцами.
+                Память не даёт агенту «забыть» контекст — каждый следующий сеанс начинается
+                не с нуля, а с того, что уже решено.
+            </div>
+        </section>
+
+        <!-- ================= GIT И ДЕПЛОЙ ================= -->
+        <section id="deploy">
+            <div class="time-badge">1:30 – 1:45</div>
+            <div class="kicker">Версии и публикация</div>
+            <h2>Git и деплой: версии и публикация <span class="skill-chip"><a href="https://git-scm.com" target="_blank">git</a></span></h2>
+            <p class="lead">Когда агент работает с вашими материалами, полезно версионировать изменения
+                (<a href="https://git-scm.com" target="_blank" style="color:var(--dark-green);">git</a>)
+                и уметь публиковать результат (деплой) — например, выложить учебный одностраничник
+                в интернет за пять минут.</p>
+
+            <h3>Git — история изменений</h3>
+            <ul>
+                <li><b class="g">Коммит</b> — сохранённая версия изменений с комментарием.</li>
+                <li><b class="g">Ветка</b> — отдельная линия работы (черновик не ломает основное).</li>
+                <li><b class="g">Откат</b> — вернуться к любой прошлой версии, если что-то пошло не так.</li>
+            </ul>
+            <p class="dim">Для учителя git — это как «сохранить как» с историей: никогда не теряете
+                рабочий вариант, всегда видно, что менялось. Агент делает это за вас.</p>
+
+            <h3>Деплой — опубликовать результат</h3>
+            <p class="dim">Статический хостинг (<a href="https://docs.github.com/ru/pages" target="_blank" style="color:var(--dark-green);">GitHub Pages</a>,
+                <a href="https://gitverse.ru/docs/pages/" target="_blank" style="color:var(--dark-green);">GitVerse Pages</a>) бесплатно раздаёт готовые
+                HTML-файлы. Учебный одностраничник, викторина, интерактив — превращается в ссылку,
+                которую можно отправить ученикам или зашить в QR-код.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">01</div>
+                    <div>
+                        <h5>Зарегистрируйтесь и создайте репозиторий</h5>
+                        <p><a href="https://github.com" target="_blank" style="color:var(--dark-green);">GitHub</a> (почта)
+                            или <a href="https://gitverse.ru" target="_blank" style="color:var(--dark-green);">GitVerse</a> (почта/Сбер ID). Репозиторий — публичный.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">02</div>
+                    <div>
+                        <h5>Загрузите файлы</h5>
+                        <p>Через веб-интерфейс или команды git. Главный файл — <code>index.html</code>.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">03</div>
+                    <div>
+                        <h5>Включите Pages</h5>
+                        <p>GitHub: Settings → Pages → Deploy from a branch. GitVerse: Настройки → Страницы → Ветка.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num">04</div>
+                    <div>
+                        <h5>Откройте сайт</h5>
+                        <p>GitHub: <code>ник.github.io/репо</code> · GitVerse: <code>ник.gitverse.site/репо</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <b>Главное:</b> агент умеет и версионировать, и деплоить за вас. Вы формулируете задачу,
+                агент коммитит, публикует и даёт ссылку. Это снимает технический барьер — учителю
+                не нужно помнить команды git.
+            </div>
+        </section>
+
+        <!-- ================= ПРАКТИКА ================= -->
+        <section id="practice">
+            <div class="time-badge">1:45 – 2:00</div>
+            <div class="kicker">Практика с агентом</div>
+            <h2>Соберите своего агента под свою задачу</h2>
+            <ol class="checklist">
+                <li>Сформулируйте задачу, которую хотите делегировать (документ, материал, одностраничник).</li>
+                <li>Попробуйте скилл <code><a href="https://www.aihero.dev/skills-grill-me" target="_blank">grill-me</a></code> — уточните замысел, прежде чем начинать.</li>
+                <li>Дайте агенту задачу и проследите, как он работает с файлами.</li>
+                <li>Проверьте результат скиллом <code><a href="https://www.aihero.dev/skills-code-review" target="_blank">code-review</a></code> — найдите и исправьте ошибки.</li>
+                <li>Опубликуйте результат через деплой, если это веб-страница.</li>
+            </ol>
+            <div class="note">
+                <b>Критерий успеха:</b> вы прошли полный цикл — от идеи до готового и проверенного
+                результата — вместе с агентом, используя скиллы, а не «общаетесь с чатом впустую».
+            </div>
+        </section>
+
+        <!-- ================= МАТЕРИАЛЫ ================= -->
+        <section id="materials">
+            <div class="kicker">Материалы лекции</div>
+            <h2>Файлы и ссылки</h2>
+            <ul class="file-list">
+                <li><a href="./index.html">index.html</a> <span>— эта лекция-одностраничник (можно задеплоить целиком)</span></li>
+                <li><a href="./demo/01_закон_ома_before.html">demo/01_закон_ома_before.html</a> <span>— работа из зала «до» (Закон Ома)</span></li>
+                <li><a href="./demo/01_закон_ома_after.html">demo/01_закон_ома_after.html</a> <span>— «после» скилла code-review</span></li>
+                <li><a href="./demo/02_алгоритмы_before.html">demo/02_алгоритмы_before.html</a> <span>— «до» (Виды алгоритмов)</span></li>
+                <li><a href="./demo/02_алгоритмы_after.html">demo/02_алгоритмы_after.html</a> <span>— «после» скилла domain-modeling</span></li>
+                <li><a href="./demo/03_синтез_before.html">demo/03_синтез_before.html</a> <span>— «до» (Холодный синтез)</span></li>
+                <li><a href="./demo/03_синтез_after.html">demo/03_синтез_after.html</a> <span>— «после» скилла grill-me</span></li>
+                <li><a href="./demo/04_алгебра_логики_before.html">demo/04_алгебра_логики_before.html</a> <span>— «до» (Алгебра логики, недописан)</span></li>
+                <li><a href="./demo/04_алгебра_логики_after.html">demo/04_алгебра_логики_after.html</a> <span>— «после» скилла skill-creator</span></li>
+                <li><a href="./agent_cheatsheet.html">agent_cheatsheet.html</a> <span>— памятка: как работать с агентом</span></li>
+            </ul>
+            <p class="dim" style="margin-top:18px">Полезные ссылки:
+                <a href="https://github.com" target="_blank" style="color:var(--dark-green)">github.com</a> ·
+                <a href="https://gitverse.ru" target="_blank" style="color:var(--dark-green)">gitverse.ru</a> ·
+                <a href="https://docs.github.com/ru/pages" target="_blank" style="color:var(--dark-green)">документация GitHub Pages</a> ·
+                <a href="https://gitverse.ru/docs/pages/" target="_blank" style="color:var(--dark-green)">документация GitVerse Pages</a>
+            </p>
+        </section>
+
+        <!-- ================= ФИНАЛ ================= -->
+        <div class="final">
+            <div class="kicker">Спасибо за внимание!</div>
+            <h2 style="font-size:40px">Основы генеративного ИИ<br>для педагога</h2>
+            <p class="dim">Обозненко Арсений Михайлович · лектор</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div>
+                <div class="thanks">техноматика</div>
+                <div class="who">Лекция для педагогов · Мичуринск · 2026</div>
+            </div>
+            <div class="who">Честный знак · ШБЗ</div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

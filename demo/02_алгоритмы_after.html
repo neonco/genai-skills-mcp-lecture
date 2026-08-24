@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгоритмы. Виды алгоритмов — обработано скиллом</title>
+    <style>
+        :root {
+            --accent: #2C5E50;
+            --accent-bright: #7BC83E;
+            --black: #0F0F0F;
+            --gray: #5A5A5E;
+            --light-gray: #8A8A8E;
+            --faint: #D9D9DE;
+            --card-bg: #f8fbf3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: var(--black);
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+            line-height: 1.6;
+        }
+        h1 { font-size: 2em; color: var(--accent); border-bottom: 3px solid var(--accent-bright); padding-bottom: 10px; margin-bottom: 8px; }
+        .subtitle { font-size: 16px; color: var(--gray); margin-bottom: 28px; }
+        section { margin-bottom: 26px; padding: 22px; border-left: 4px solid var(--accent-bright); background: var(--card-bg); border-radius: 0 12px 12px 0; }
+        h2 { color: var(--accent); margin-bottom: 12px; font-size: 20px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .controls { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+        label { font-weight: 600; color: var(--accent); }
+        select, input[type="number"] { padding: 9px; width: 100%; box-sizing: border-box; border: 1px solid var(--faint); border-radius: 8px; font-size: 15px; }
+        .result { margin-top: 16px; padding: 16px; background: #fff; border: 1px solid var(--faint); border-left: 5px solid var(--accent); border-radius: 8px; }
+        .result strong { color: var(--accent); }
+        .step-log { margin-top: 12px; font-family: monospace; font-size: 14px; white-space: pre-wrap; color: var(--gray); background: #fff; border: 1px solid var(--faint); border-radius: 8px; padding: 10px 12px; min-height: 40px; }
+        .tasks { background: #fff; padding: 18px; border: 1px solid var(--faint); border-radius: 10px; }
+        .task-item { margin-bottom: 12px; }
+        footer { margin-top: 30px; font-size: 14px; color: var(--light-gray); }
+        .badge { display: inline-block; background: var(--accent-bright); color: var(--black); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.5px; }
+        @media (max-width: 600px) { body { padding: 16px 12px 40px; } h1 { font-size: 1.5em; } }
+    </style>
+</head>
+<body>
+
+<span class="badge">Обработано скиллом · domain-modeling</span>
+
+<h1>Алгоритмы. Виды алгоритмов</h1>
+<p class="subtitle">Алгоритмы — основа программирования и рационального мышления. Они помогают решать задачи чётко, предсказуемо и эффективно.</p>
+
+<section>
+    <h2>Суть темы</h2>
+    <ul>
+        <li><strong>Алгоритм</strong> — это последовательность шагов для решения задачи.</li>
+        <li><strong>Линейный</strong>: шаги идут строго друг за другом.</li>
+        <li><strong>Разветвляющийся</strong>: выбор пути по условию (если… то…).</li>
+        <li><strong>Циклический</strong>: повторение шагов, пока выполняется условие.</li>
+        <li>Разные виды подходят для разных задач.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Интерактив: виды алгоритмов на примере «Обработки числа»</h2>
+    <div class="controls">
+        <label for="algoType">Выберите тип алгоритма:</label>
+        <select id="algoType">
+            <option value="linear">Линейный</option>
+            <option value="branch">Разветвляющийся</option>
+            <option value="loop">Циклический</option>
+        </select>
+
+        <label for="inputX">Введите число X (целое, от -10 до 10):</label>
+        <input type="number" id="inputX" min="-10" max="10" value="3">
+    </div>
+
+    <div class="result">
+        <p><strong>Результат обработки:</strong> <span id="outputResult">—</span></p>
+        <p style="font-size:14px; color:var(--gray);">Подсказка: пошаговая запись ниже показывает, как именно работает выбранный алгоритм.</p>
+        <div class="step-log" id="stepLog"></div>
+    </div>
+</section>
+
+<section>
+    <h2>Задания для учеников</h2>
+    <div class="tasks">
+        <div class="task-item">Что произойдёт с результатом в циклическом алгоритме, если ввести отрицательное число? Проверьте и объясните.</div>
+        <div class="task-item">Подберите такое значение X, чтобы в разветвляющемся алгоритме сработала «ветвь иначе». Опишите условие, которое не выполнилось.</div>
+        <div class="task-item">Сравните количество шагов в линейном и циклическом алгоритмах при X=5. Почему их количество отличается?</div>
+    </div>
+</section>
+
+<footer>Учебный материал · Мичуринск 2026 · улучшено скиллом</footer>
+
+<script>
+    const algoType = document.getElementById('algoType');
+    const inputX = document.getElementById('inputX');
+    const outputResult = document.getElementById('outputResult');
+    const stepLog = document.getElementById('stepLog');
+
+    function run() {
+        const x = parseInt(inputX.value) || 0;
+        const type = algoType.value;
+        let steps = [];
+        let result;
+
+        if (type === 'linear') {
+            result = x + 10;
+            steps.push('1. Принимаем X = ' + x);
+            steps.push('2. Линейно: X + 10 → ' + result);
+        } else if (type === 'branch') {
+            if (x >= 0) {
+                result = x * 2;
+                steps.push('1. Принимаем X = ' + x);
+                steps.push('2. Условие X >= 0 — истина (ветвь «да»)');
+                steps.push('3. X * 2 → ' + result);
+            } else {
+                result = x * 3;
+                steps.push('1. Принимаем X = ' + x);
+                steps.push('2. Условие X >= 0 — ложь (ветвь «иначе»)');
+                steps.push('3. X * 3 → ' + result);
+            }
+        } else {
+            let sum = 0;
+            let cur = x;
+            let count = 0;
+            steps.push('1. Принимаем X = ' + x);
+            while (cur !== 0 && count < 100) {
+                count++;
+                sum += cur;
+                steps.push('   итерация ' + count + ': добавляем ' + cur + ', сумма = ' + sum);
+                cur = Math.trunc(cur / 2);
+            }
+            result = sum;
+            steps.push('3. Итог (сумма всех частей) → ' + result);
+        }
+
+        outputResult.textContent = result;
+        stepLog.textContent = steps.join('\n');
+    }
+
+    algoType.addEventListener('change', run);
+    inputX.addEventListener('input', run);
+    run();
+</script>
+</body>
+</html>

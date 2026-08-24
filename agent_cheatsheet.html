@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Памятка: как работать с агентом</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --green: #7BC83E;
+            --dark-green: #2C5E50;
+            --black: #0F0F0F;
+            --gray: #5A5A5E;
+            --light-gray: #8A8A8E;
+            --faint: #D9D9DE;
+        }
+        body {
+            font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: var(--black);
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        h1 { font-size: 34px; color: var(--dark-green); border-bottom: 3px solid var(--green); padding-bottom: 12px; margin-bottom: 8px; }
+        .subtitle { color: var(--gray); margin-bottom: 30px; font-size: 17px; }
+        h2 { font-size: 22px; color: var(--dark-green); margin: 34px 0 10px; }
+        h3 { font-size: 18px; margin: 22px 0 8px; }
+        .badge { display: inline-block; background: var(--green); color: var(--black); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.5px; }
+        ul, ol { margin: 0 0 14px 22px; }
+        li { margin-bottom: 8px; }
+        code { font-family: 'Consolas', 'Monaco', monospace; background: #f4f4f6; padding: 1px 6px; border-radius: 4px; font-size: 14px; color: var(--dark-green); }
+        pre { background: var(--black); color: #e8e8e8; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 14px; line-height: 1.5; margin: 12px 0 18px; }
+        .note { border-left: 4px solid var(--green); background: #f8fbf3; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; font-size: 15px; }
+        table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; }
+        th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--faint); vertical-align: top; }
+        th { color: var(--dark-green); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .skill-chip { display: inline-block; background: #f4f4f6; color: var(--dark-green); font-family: 'Consolas', monospace; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin: 2px 4px 2px 0; }
+        @media (max-width: 600px) { body { padding: 24px 16px 60px; } h1 { font-size: 26px; } }
+    </style>
+</head>
+<body>
+
+<span class="badge">Памятка · раздатка к лекции</span>
+<h1>Как работать с агентом</h1>
+<p class="subtitle">Шпаргалка по генеративному ИИ для педагога. Сохраните — пригодится после лекции.</p>
+
+<h2>1. Чат-бот или агент?</h2>
+<table>
+    <tr><th></th><th>Чат-бот</th><th>Агент</th></tr>
+    <tr><td>Работает</td><td>в окне диалога</td><td>с вашими файлами и командами</td></tr>
+    <tr><td>Результат</td><td>текст</td><td>готовый файл, документ, сайт</td></tr>
+    <tr><td>Помнит контекст</td><td>нет</td><td>да (персистентная память)</td></tr>
+    <tr><td>Роль учителя</td><td>просить текст</td><td>ставить задачу и проверять результат</td></tr>
+</table>
+
+<h2>2. Хороший промпт — 6 правил</h2>
+<ol>
+    <li><b>Дайте образец, а не описание.</b> Приложите пример, что хотите получить.</li>
+    <li><b>Назовите контракт.</b> Что на входе, что на выходе, какие форматы.</li>
+    <li><b>Запретите лишнее.</b> «Не придумывай», «используй только эти данные».</li>
+    <li><b>Ограничьте масштаб.</b> Один файл, один документ, без лишних зависимостей.</li>
+    <li><b>Правьте итерациями.</b> «Оставь всё, но сделай короче» — лучше нового промпта.</li>
+    <li><b>Проверяйте результат.</b> Никогда не принимайте «на веру» — открывайте и смотрите.</li>
+</ol>
+
+<h2>3. Скиллы — научите агента вашему делу</h2>
+<p>Скилл — это памятка-инструкция, которую агент подхватывает под задачу. Вместо объяснений каждый раз — один раз описали процесс.</p>
+<h3>Полезные скиллы учителю</h3>
+<table>
+    <tr><th>Задача</th><th>Скилл</th></tr>
+    <tr><td>Править документы (КТП, планы, справки)</td><td><code>officecli</code></td></tr>
+    <tr><td>Уточнить замысел перед работой</td><td><code>grill-me</code></td></tr>
+    <tr><td>Собрать материал по источникам</td><td><code>research</code></td></tr>
+    <tr><td>Создать свой скилл</td><td><code>skill-creator</code></td></tr>
+    <tr><td>Проверить на ошибки</td><td><code>code-review</code></td></tr>
+    <tr><td>Передать работу между сессиями</td><td><code>handoff</code></td></tr>
+    <tr><td>Пошаговый помощник</td><td><code>wizard</code></td></tr>
+    <tr><td>Научиться новому</td><td><code>teach</code></td></tr>
+</table>
+
+<h2>4. MCP — новые «руки» для агента</h2>
+<p>MCP даёт агенту доступ к внешним инструментам и данным: документам, таблицам, git, интернету.
+Если скилл — «как делать», то MCP — «с чем можно работать».</p>
+
+<h2>5. Память и версии</h2>
+<ul>
+    <li><b>Персистентная память</b> — агент запоминает факты о проекте и ваши предпочтения между сессиями.</li>
+    <li><b>Git</b> — история изменений: коммиты, ветки, откат. «Сохранить как» с историей.</li>
+    <li><b>Деплой</b> — публикация результата в интернет (GitHub Pages, GitVerse Pages) за 5 минут.</li>
+</ul>
+
+<h2>6. Пример хорошего промпта</h2>
+<pre><span class="c">// Пример: попросить агента собрать интерактив</span>
+Сделай интерактивный одностраничник на тему «[тема]» для учеников [класс].
+1. Один HTML-файл, без внешних библиотек.
+2. Фирменный стиль: белый фон, зелёный акцент.
+3. Покажи пошагово, как работает алгоритм, с кнопками «Старт/Пауза/Шаг».
+4. Добавь задания для учеников в конце.
+5. Не выдумывай факты — используй только то, что я приложил.
+Верни готовый HTML-файл.</pre>
+
+<div class="note">
+    <b>Главное:</b> вы — руководитель, агент — исполнитель. Ставьте задачу, проверяйте результат,
+    улучшайте итерациями. Скиллы и MCP делают агента предсказуемым и полезным именно для вашей работы.
+</div>
+
+</body>
+</html>
